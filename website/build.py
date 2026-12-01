@@ -218,7 +218,7 @@ def layout(path: str, title: str, description: str, body: str, facts: dict, asse
 <footer class="site-footer"><div class="wrap">
 <div class="cols">
 <div><a class="brand" href="/">{MARK}ForgeVigil</a>
-<p class="small footer-about">Open-source research prototype by Billy Davis, built with AI assistance from Meta Muse Spark
+<p class="small footer-about">Open-source research prototype by Billy Davis of <a href="{C.COMPANY_URL}">{C.COMPANY}</a>, built with AI assistance from Meta Muse Spark
 and Muse, exploring how agentic AI can help small businesses defend against AI-enabled manipulation.
 MIT licensed.</p></div>
 <div><h2>Project</h2><ul><li><a href="{C.REPO}">Source on GitHub</a></li><li><a href="/evidence">Evidence</a></li>
@@ -623,8 +623,9 @@ def page_security(facts: dict) -> tuple[str, str, str]:
                 "If you find a way around ForgeVigil’s safety rules, we want to hear about it.", prose=True) + f"""
 <section class="wrap prose">
 <h2>How to report</h2>
-<p>Please report privately through <a href="{advisory}">GitHub’s private vulnerability reporting</a> for the
-ForgeVigil repository. Don’t open a public issue for a vulnerability.</p>
+<p>Please report privately through <a href="{e(C.SECURITY_CONTACT)}">Hudson Forge Technologies’ vulnerability
+contact form</a>, or through <a href="{advisory}">GitHub’s private vulnerability reporting</a> for the ForgeVigil repository.
+Don’t open a public issue for a vulnerability.</p>
 <h2>What’s most useful</h2>
 <ul>
 <li>A request that reaches ALLOW when it should not, or that the model output alone can turn into delivery</li>

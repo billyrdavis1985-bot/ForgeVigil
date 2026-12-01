@@ -4,28 +4,35 @@ Current state only, one screen. Decisions are in `DECISIONS.md`; history up to 2
 unchanged in `docs/history/HANDOFF-through-2026-11-10.md`; checkpoint history is in `CHANGELOG.md`.
 
 ## Main
-- Head: `fc771b3` (merged PR #37: Phase G1, generic OpenAI-compatible backend, `--assessor local`),
-  version 0.25.0. PR #35 (`9cd0914`) merged the `spike/openai-backend` work into `main`, against the
-  "spikes are never merged" rule; D-009 records it and accepts it as G1's starting point (still marked
-  proposed in `DECISIONS.md`). The hackathon submission was filed at `b470c40` and stands as filed.
-- Inventory on main: 393 tests (374 product + 19 site), 300 deliberate defects (26 POSIX-only)
-  (`tools/handshake.py` at `fc771b3`).
-- GitHub Actions on `main`: `offline-qualification` (Linux and Windows, Python 3.11 and 3.13),
-  `website-build` and Cloudflare Pages green at `fc771b3`.
-- Website: forgevigil.com, Cloudflare Pages, built from the `website` branch. Last recorded production
-  commit: 202005e. Later merges reach production only when the operator fast-forwards `website`.
+- Head: `0b1245c` (merged PR #38: sample dashboard fonts, on top of PR #37 Phase G1, generic
+  OpenAI-compatible backend, `--assessor local`), version 0.25.0. PR #35 (`9cd0914`) merged the
+  `spike/openai-backend` work into `main`, against the "spikes are never merged" rule; D-009 records it
+  and accepts it as G1's starting point (still marked proposed in `DECISIONS.md`). The hackathon
+  submission was filed at `b470c40` and stands as filed.
+- Inventory on main: 394 tests (374 product + 20 site), 300 deliberate defects (26 POSIX-only)
+  (`tools/handshake.py` at `0b1245c`).
+- GitHub Actions on `main`: `offline-qualification` (Linux and Windows, Python 3.11 and 3.13) and
+  `website-build` green on 2026-11-19/20.
+- Website: forgevigil.com, Cloudflare Pages, built from the `website` branch, observed at `0b1245c` on
+  2026-12-01 (production deploy not checked from the agent sandbox). Later merges reach production only
+  when the operator fast-forwards `website`.
 
 ## In flight (not merged)
-- **Sample dashboard fonts** (branch `fix-demo-dashboard-fonts`): on forgevigil.com, `/demo-dashboard`'s own
-  meta policy (`default-src 'none'; style-src 'self'`) blocked the site stylesheet's five IBM Plex fonts.
-  `website/build.py` now adds `font-src 'self'`; new site test; 394 tests (374 product + 20 site).
-  Reaches production only when the operator fast-forwards `website`.
+- **Hudson Forge attribution** (branch `ccr-47035207-et1faa`; operator request 2026-12-01, for the LLC's
+  Anthropic Cyber Verification Program application): README and the forgevigil.com footer name and link
+  Hudson Forge Technologies LLC (https://hudsonforgetechnology.com, the live domain recorded in the
+  hudson-forge-website repo). The first `Contact:` in `security.txt` and on `/security` is Hudson Forge's
+  published vulnerability contact form (the same Contact as hudsonforgetechnology.com's security.txt);
+  GitHub private advisories stay second. No `security@` mailbox: that repo records the domain's MX as
+  off. Constants in `website/content.py`; a new site test keeps them consistent. 395 tests (374 product
+  + 21 site), 300 deliberate defects; no `forge_vigil/` code changed.
 - **Phase G1** is merged (PR #37) but not done until the operator's local smoke test passes (brief,
   "Operator smoke test").
 - **Integration plan**: `docs/plans/gatekeeper-integration.md`, open; Amendment D accepted in whole (D-007).
 
 ## Next steps
-1. Operator reviews and merges the sample dashboard fonts pull request, then moves `website` to publish it.
+1. Operator reviews and merges the Hudson Forge attribution branch, then moves `website` to publish the
+   footer, `/security` and `security.txt`; check that mail to the security address arrives.
 2. Operator: G1 smoke test, `demo --assessor local` against one of his models on a local
    OpenAI-compatible server, fictional fixtures only; record the result here.
 3. Operator settings: require the CI checks on `main` in the GitHub ruleset; decide on Cloudflare

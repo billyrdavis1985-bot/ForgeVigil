@@ -17,6 +17,12 @@ from __future__ import annotations
 
 SITE_URL = "https://forgevigil.com"
 REPO = "https://github.com/billyrdavis1985-bot/ForgeVigil"
+COMPANY = "Hudson Forge Technologies LLC"
+COMPANY_URL = "https://hudsonforgetechnology.com"
+# Hudson Forge's published vulnerability contact (the same Contact as
+# hudsonforgetechnology.com/.well-known/security.txt). Must be the first Contact line in
+# website/static/.well-known/security.txt (tests/test_site.py).
+SECURITY_CONTACT = "https://hudsonforgetechnology.com/contact/?branch=sentinel&topic=vulnerability"
 
 
 def repo_file(path: str) -> str:

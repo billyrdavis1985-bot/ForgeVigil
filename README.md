@@ -42,8 +42,13 @@ Measured on fictional cases with live Muse Spark, misses included:
 > have not been demonstrated. Also included: two non-AI local utilities,
 > [saved-email inspection](EMAIL_INSPECTION.md) and a [Defender file scan](SCANNING.md).
 
-Billy Davis built ForgeVigil to explore how agentic AI can help small businesses defend against
-AI-enabled manipulation.
+ForgeVigil is developed by [Hudson Forge Technologies LLC](https://hudsonforgetechnology.com).
+Billy Davis built it to explore how agentic AI can help small businesses defend against AI-enabled
+manipulation.
+
+Report vulnerabilities privately through
+[Hudson Forge's vulnerability contact form](https://hudsonforgetechnology.com/contact/?branch=sentinel&topic=vulnerability)
+or GitHub's private vulnerability reporting; see [forgevigil.com/security](https://forgevigil.com/security).
 
 Run it (Python 3.11-3.13, standard library only, no API key):
 python3 -m forge_vigil demo --review on macOS/Linux, or
@@ -89,7 +94,7 @@ Use [Local operation and state](#local-operation-and-state) for a persistent dev
 These POSIX commands can run independently on disposable state:
 
 ```bash
-python3 -m unittest discover -s tests -t . -v   # 394 tests (374 product + 20 site); temporary state, no provider calls or spend
+python3 -m unittest discover -s tests -t . -v   # 395 tests (374 product + 21 site); temporary state, no provider calls or spend
 python3 -m forge_vigil demo                      # ALLOW / DENY / REVIEW smoke demo, fixture assessor
 python3 -m forge_vigil eval                      # labelled evaluation, fixture baseline (flags nothing)
 python3 -m forge_vigil demo --review             # the demo, ending with the operator releasing the held case
@@ -588,7 +593,7 @@ third-party work in [PRIOR_WORK.md](PRIOR_WORK.md).
 
 ## How it was built
 
-Designed and built by Billy Davis, with implementation, testing, and
+Designed and built by Billy Davis (Hudson Forge Technologies LLC), with implementation, testing, and
 hardening assistance from two Muse Spark sessions, and documentation and
 demo review from Muse (Pip). Additional read-only reviews were provided by
 independent reviewers, who wrote no code, demo, or frozen judgments,
