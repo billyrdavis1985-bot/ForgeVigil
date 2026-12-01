@@ -18,19 +18,20 @@ unchanged in `docs/history/HANDOFF-through-2026-11-10.md`; checkpoint history is
   when the operator fast-forwards `website`.
 
 ## In flight (not merged)
-- **Hudson Forge attribution** (branch `ccr-47035207-et1faa`): README and the forgevigil.com footer name
-  Hudson Forge Technologies LLC as the developer (operator request, 2026-12-01, for the LLC's Anthropic
-  Cyber Verification Program application). Wording only (README and the footer string in
-  `website/build.py`); no `forge_vigil/` code, tests or mutants changed.
-  Pending from the operator: the LLC's website domain (to link it) and whether a `security@` mailbox on
-  that domain exists (to add it as the first `Contact:` in `website/static/.well-known/security.txt`).
+- **Hudson Forge attribution** (branch `ccr-47035207-et1faa`; operator request 2026-12-01, for the LLC's
+  Anthropic Cyber Verification Program application): README and the forgevigil.com footer name and link
+  Hudson Forge Technologies LLC (https://hudsonforgetechnologies.com, domain confirmed by the operator).
+  `security@hudsonforgetechnologies.com` (operator confirmed the mailbox exists) is the first
+  `Contact:` in `security.txt` and on `/security`; GitHub private advisories stay second. Constants in
+  `website/content.py`; new site test keeps them consistent. 395 tests (374 product + 21 site), 300
+  deliberate defects; no `forge_vigil/` code changed. The agent sandbox could not reach either domain.
 - **Phase G1** is merged (PR #37) but not done until the operator's local smoke test passes (brief,
   "Operator smoke test").
 - **Integration plan**: `docs/plans/gatekeeper-integration.md`, open; Amendment D accepted in whole (D-007).
 
 ## Next steps
-1. Operator reviews the Hudson Forge attribution branch, supplies the domain and security contact, merges,
-   then moves `website` to publish the footer.
+1. Operator reviews and merges the Hudson Forge attribution branch, then moves `website` to publish the
+   footer, `/security` and `security.txt`; check that mail to the security address arrives.
 2. Operator: G1 smoke test, `demo --assessor local` against one of his models on a local
    OpenAI-compatible server, fictional fixtures only; record the result here.
 3. Operator settings: require the CI checks on `main` in the GitHub ruleset; decide on Cloudflare

@@ -92,6 +92,19 @@ class SiteBuildTests(unittest.TestCase):
         self.assertEqual(sitemap.count("<loc>"), len(PAGE_FILES) - 1)  # 404 is not listed
         self.assertNotIn("/404", sitemap)
 
+    def test_security_contact_and_company_are_consistent(self):
+        security_txt = (self.out / ".well-known" / "security.txt").read_text(encoding="utf-8")
+        contacts = [line.split(":", 1)[1].strip() for line in security_txt.splitlines()
+                    if line.startswith("Contact:")]
+        self.assertEqual(contacts[0], f"mailto:{content.SECURITY_EMAIL}", "email is the preferred contact")
+        self.assertIn(f"{content.REPO}/security/advisories/new", contacts)
+        security_page = (self.out / "security.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="mailto:{content.SECURITY_EMAIL}"', security_page)
+        for name in PAGE_FILES:
+            page = (self.out / name).read_text(encoding="utf-8")
+            self.assertIn(f'<a href="{content.COMPANY_URL}">{content.COMPANY}</a>', page,
+                          f"{name}: footer names the company")
+
     def test_pages_obey_the_content_security_policy(self):
         headers = (self.out / "_headers").read_text(encoding="utf-8")
         self.assertIn("default-src 'none'", headers)

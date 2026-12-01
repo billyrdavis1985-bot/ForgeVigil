@@ -17,6 +17,10 @@ from __future__ import annotations
 
 SITE_URL = "https://forgevigil.com"
 REPO = "https://github.com/billyrdavis1985-bot/ForgeVigil"
+COMPANY = "Hudson Forge Technologies LLC"
+COMPANY_URL = "https://hudsonforgetechnologies.com"
+# Must match the first Contact line in website/static/.well-known/security.txt (tests/test_site.py).
+SECURITY_EMAIL = "security@hudsonforgetechnologies.com"
 
 
 def repo_file(path: str) -> str:
