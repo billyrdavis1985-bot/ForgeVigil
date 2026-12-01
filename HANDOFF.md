@@ -20,11 +20,12 @@ unchanged in `docs/history/HANDOFF-through-2026-11-10.md`; checkpoint history is
 ## In flight (not merged)
 - **Hudson Forge attribution** (branch `ccr-47035207-et1faa`; operator request 2026-12-01, for the LLC's
   Anthropic Cyber Verification Program application): README and the forgevigil.com footer name and link
-  Hudson Forge Technologies LLC (https://hudsonforgetechnologies.com, domain confirmed by the operator).
-  `security@hudsonforgetechnologies.com` (operator confirmed the mailbox exists) is the first
-  `Contact:` in `security.txt` and on `/security`; GitHub private advisories stay second. Constants in
-  `website/content.py`; new site test keeps them consistent. 395 tests (374 product + 21 site), 300
-  deliberate defects; no `forge_vigil/` code changed. The agent sandbox could not reach either domain.
+  Hudson Forge Technologies LLC (https://hudsonforgetechnology.com, the live domain recorded in the
+  hudson-forge-website repo). The first `Contact:` in `security.txt` and on `/security` is Hudson Forge's
+  published vulnerability contact form (the same Contact as hudsonforgetechnology.com's security.txt);
+  GitHub private advisories stay second. No `security@` mailbox: that repo records the domain's MX as
+  off. Constants in `website/content.py`; a new site test keeps them consistent. 395 tests (374 product
+  + 21 site), 300 deliberate defects; no `forge_vigil/` code changed.
 - **Phase G1** is merged (PR #37) but not done until the operator's local smoke test passes (brief,
   "Operator smoke test").
 - **Integration plan**: `docs/plans/gatekeeper-integration.md`, open; Amendment D accepted in whole (D-007).

@@ -42,12 +42,13 @@ Measured on fictional cases with live Muse Spark, misses included:
 > have not been demonstrated. Also included: two non-AI local utilities,
 > [saved-email inspection](EMAIL_INSPECTION.md) and a [Defender file scan](SCANNING.md).
 
-ForgeVigil is developed by [Hudson Forge Technologies LLC](https://hudsonforgetechnologies.com).
+ForgeVigil is developed by [Hudson Forge Technologies LLC](https://hudsonforgetechnology.com).
 Billy Davis built it to explore how agentic AI can help small businesses defend against AI-enabled
 manipulation.
 
-Report vulnerabilities privately to security@hudsonforgetechnologies.com or through GitHub's
-private vulnerability reporting; see [forgevigil.com/security](https://forgevigil.com/security).
+Report vulnerabilities privately through
+[Hudson Forge's vulnerability contact form](https://hudsonforgetechnology.com/contact/?branch=sentinel&topic=vulnerability)
+or GitHub's private vulnerability reporting; see [forgevigil.com/security](https://forgevigil.com/security).
 
 Run it (Python 3.11-3.13, standard library only, no API key):
 python3 -m forge_vigil demo --review on macOS/Linux, or

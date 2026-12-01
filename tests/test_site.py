@@ -96,10 +96,10 @@ class SiteBuildTests(unittest.TestCase):
         security_txt = (self.out / ".well-known" / "security.txt").read_text(encoding="utf-8")
         contacts = [line.split(":", 1)[1].strip() for line in security_txt.splitlines()
                     if line.startswith("Contact:")]
-        self.assertEqual(contacts[0], f"mailto:{content.SECURITY_EMAIL}", "email is the preferred contact")
+        self.assertEqual(contacts[0], content.SECURITY_CONTACT, "Hudson Forge's contact is preferred")
         self.assertIn(f"{content.REPO}/security/advisories/new", contacts)
-        security_page = (self.out / "security.html").read_text(encoding="utf-8")
-        self.assertIn(f'href="mailto:{content.SECURITY_EMAIL}"', security_page)
+        security_links = [attrs.get("href") for tag, attrs in parse(self.out / "security.html").tags if tag == "a"]
+        self.assertIn(content.SECURITY_CONTACT, security_links)
         for name in PAGE_FILES:
             page = (self.out / name).read_text(encoding="utf-8")
             self.assertIn(f'<a href="{content.COMPANY_URL}">{content.COMPANY}</a>', page,

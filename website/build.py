@@ -623,8 +623,8 @@ def page_security(facts: dict) -> tuple[str, str, str]:
                 "If you find a way around ForgeVigil’s safety rules, we want to hear about it.", prose=True) + f"""
 <section class="wrap prose">
 <h2>How to report</h2>
-<p>Please report privately by email to <a href="mailto:{C.SECURITY_EMAIL}">{C.SECURITY_EMAIL}</a>, or through
-<a href="{advisory}">GitHub’s private vulnerability reporting</a> for the ForgeVigil repository.
+<p>Please report privately through <a href="{e(C.SECURITY_CONTACT)}">Hudson Forge Technologies’ vulnerability
+contact form</a>, or through <a href="{advisory}">GitHub’s private vulnerability reporting</a> for the ForgeVigil repository.
 Don’t open a public issue for a vulnerability.</p>
 <h2>What’s most useful</h2>
 <ul>
