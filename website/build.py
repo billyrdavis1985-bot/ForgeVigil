@@ -218,7 +218,7 @@ def layout(path: str, title: str, description: str, body: str, facts: dict, asse
 <footer class="site-footer"><div class="wrap">
 <div class="cols">
 <div><a class="brand" href="/">{MARK}ForgeVigil</a>
-<p class="small footer-about">Open-source research prototype by Billy Davis, built with AI assistance from Meta Muse Spark
+<p class="small footer-about">Open-source research prototype by Billy Davis of Hudson Forge Technologies LLC, built with AI assistance from Meta Muse Spark
 and Muse, exploring how agentic AI can help small businesses defend against AI-enabled manipulation.
 MIT licensed.</p></div>
 <div><h2>Project</h2><ul><li><a href="{C.REPO}">Source on GitHub</a></li><li><a href="/evidence">Evidence</a></li>

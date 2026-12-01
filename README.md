@@ -42,8 +42,8 @@ Measured on fictional cases with live Muse Spark, misses included:
 > have not been demonstrated. Also included: two non-AI local utilities,
 > [saved-email inspection](EMAIL_INSPECTION.md) and a [Defender file scan](SCANNING.md).
 
-Billy Davis built ForgeVigil to explore how agentic AI can help small businesses defend against
-AI-enabled manipulation.
+ForgeVigil is developed by Hudson Forge Technologies LLC. Billy Davis built it to explore how agentic
+AI can help small businesses defend against AI-enabled manipulation.
 
 Run it (Python 3.11-3.13, standard library only, no API key):
 python3 -m forge_vigil demo --review on macOS/Linux, or
@@ -588,7 +588,7 @@ third-party work in [PRIOR_WORK.md](PRIOR_WORK.md).
 
 ## How it was built
 
-Designed and built by Billy Davis, with implementation, testing, and
+Designed and built by Billy Davis (Hudson Forge Technologies LLC), with implementation, testing, and
 hardening assistance from two Muse Spark sessions, and documentation and
 demo review from Muse (Pip). Additional read-only reviews were provided by
 independent reviewers, who wrote no code, demo, or frozen judgments,
